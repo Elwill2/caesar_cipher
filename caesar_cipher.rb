@@ -2,12 +2,13 @@
 
 def caeser_cipher(a_message, shift)
   a_message.chars.map do |letter|
-    if letter.match?(/[a-z]/)
-      ((((letter.ord - 97) + shift) % 26) + 97).chr
-    elsif letter.match?(/[A-Z]/)
-      ((((letter.ord - 65) + shift) % 26) + 65).chr
-    else
-      letter
-    end
+    next letter unless letter.match?(/[a-zA-Z]/)
+
+    starting_point = if letter.match?(/[a-z]/)
+                       97
+                     else
+                       65
+                     end
+    ((((letter.ord - starting_point) + shift) % 26) + starting_point).chr
   end.join
 end
