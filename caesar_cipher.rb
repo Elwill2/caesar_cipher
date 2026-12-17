@@ -11,5 +11,3 @@ def caeser_cipher(a_message, shift)
     end
   end.join
 end
-
-caeser_cipher('What a day!', 5)
