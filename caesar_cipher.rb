@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-def caeser_cipher(a_message, shift)
+def caesar_cipher(a_message, shift)
   a_message.chars.map do |letter|
     next letter unless letter.match?(/[a-zA-Z]/)
 
